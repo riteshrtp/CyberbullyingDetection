@@ -1,131 +1,45 @@
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
-	<title>Cyberbulling</title>
-	<meta name="keywords" content="" />
-	<meta name="description" content="" />
-	<link href="default.css" rel="stylesheet" type="text/css" media="screen" />
-	<script language="JavaScript">
-		function validation() {
-			var a = document.form.userid.value;
-			var b = document.form.pass.value;
-			if (a == "") {
-				alert("Enter your UserId");
-				document.form.userid.focus();
-				return false;
-			}
-			if (b == "") {
-				alert("Enter your Password");
-				document.form.pass.focus();
-				return false;
-			}
-
-		}
-	</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="A safer, more thoughtful place to connect with your community.">
+  <title>Kindred — a better kind of social</title>
+  <link rel="stylesheet" href="modern.css">
 </head>
-
 <body>
-	<!-- start header -->
-	<div id="header">
-		<div id="logo">
-
-			<h1 align="center">
-				<font size="+3">Cyberbulling</font>
-			</h1>
-
-		</div>
-
-	</div>
-	<!-- end header -->
-	<!-- start page -->
-	<div id="page">
-
-	</div>
-	<br><br>
-	<div id="content" align="center">
-		<div class="post">
-			<div>
-
-
-
-				<div>
-
-
-
-
-				</div>
-
-
-
-			</div>
-			<div>
-				<fieldset>
-
-					<legend>
-						<font color="red"><strong>
-								<font size="4">Login</font>
-							</strong></font>
-					</legend>
-					<table height="160">
-						<form action="userlogin.jsp" method="post" name="form" onsubmit="return validation();">
-							<tr>
-								<td height="37">
-									<font size="4" color="navy">UserId</font>
-								</td>
-								<td><input type="text" name="userid" id="s" size="15" value="" placeholder="userid" />
-								</td>
-							</tr>
-							<tr>
-								<td height="35">
-									<font size="4" color="navy">Password</font>
-								</td>
-								<td><input type="password" name="pass" id="s" size="15" value=""
-										placeholder="password" /></td>
-							</tr>
-
-
-
-							<tr>
-								<td height="39"></td>
-								<td><input type="submit" name="submit" class="button2" value="Login">
-									<input type="reset" name="reset" class="button2" value="Clear">
-								</td>
-							</tr>
-
-						</form>
-					</table>
-				</fieldset>
-				<br><br><br>
-
-				<p><img src="images/newUser.png">
-					<font color="navy" size="3"><a href="newuser.jsp">New User Signup Here?</a></font>
-				</p>
-				<p><img src="images/ad.gif">
-					<font color="navy" size="3"><a href="adminLogin.html">For Admin Signin Here</a></font>
-				</p>
-			</div>
-		</div>
-
-	</div>
-	<!-- end content -->
-	<!-- start rightbar -->
-
-	<!-- end rightbar -->
-	<div style="clear: both;">&nbsp;</div>
-	</div>
-	<!-- end page -->
-	<br><br><br><br><br><br><br>
-	<div id="footer">
-
-
-		<p align="right">
-			<font color="#FFFFFF" size="2"><strong>Online Social Network</strong></font>
-			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="images/icon3.jpg">&nbsp;&nbsp;&nbsp;&nbsp;<img
-				src="images/icon1.jpg">&nbsp;&nbsp;&nbsp;&nbsp;<img src="images/icon4.jpg">&nbsp;&nbsp;&nbsp;&nbsp;<img
-				src="images/icon5.jpg">&nbsp;&nbsp;&nbsp;&nbsp;<img src="images/Icon7.png" width="30" height="30">
-		</p>
-	</div>
-</body>
-
-</html>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Kindred home"><span class="brand-mark">k</span> kindred</a>
+    <nav aria-label="Main navigation"><a href="#care">Our approach</a><a href="newuser.jsp">Create account</a></nav>
+    <a class="nav-cta" href="#sign-in">Sign in <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> A little more human, every day</div>
+        <h1>Make room for<br><em>good things.</em></h1>
+        <p class="lede">A calmer corner of the internet to catch up, share what matters, and stay close to your people.</p>
+        <div class="hero-actions"><a class="button primary" href="newuser.jsp">Join your community <span>→</span></a><a class="quiet-link" href="#care">See what makes us different</a></div>
+        <div class="social-proof"><div class="avatars"><span>J</span><span>M</span><span>A</span><span>+</span></div><p><strong>Built around people.</strong><br>Designed for better conversations.</p></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a friendly community conversation" role="img">
+        <div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="note note-top"><span class="note-icon">✳</span><span>Small moments<br><b>matter most</b></span></div>
+        <div class="person person-one"><span>J</span></div><div class="person person-two"><span>M</span></div><div class="person person-three"><span>A</span></div>
+        <div class="chat chat-one">This made my day <b>☺</b></div><div class="chat chat-two">Here for you. <b>♡</b></div>
+        <div class="flower">✿</div><div class="art-caption">Your people, your pace.</div>
+      </div>
+    </section>
+    <section class="feature-strip" id="care"><div><span class="feature-icon lilac">✦</span><h2>Stay connected</h2><p>Find friends and keep up with the people who make your days.</p></div><div><span class="feature-icon peach">♡</span><h2>Share your world</h2><p>Post a thought, a photo, or a little update with your circle.</p></div><div><span class="feature-icon mint">✳</span><h2>Feel more at ease</h2><p>Thoughtful community tools help make conversations kinder.</p></div></section>
+    <section class="login-wrap" id="sign-in"><div class="login-intro"><div class="eyebrow">GOOD TO SEE YOU</div><h2>Your circle<br>is right here.</h2><p>Sign in to pick up where you left off.</p><div class="login-decoration">✳</div></div><form class="login-card" action="userlogin.jsp" method="post">
+      <h2>Welcome back</h2><p class="muted">Enter your details to continue.</p>
+      <label for="userid">User ID</label><input id="userid" name="userid" type="text" autocomplete="username" required placeholder="Your user ID">
+      <label for="pass">Password</label><input id="pass" name="pass" type="password" autocomplete="current-password" required placeholder="Your password">
+      <button class="button primary full" type="submit">Sign in <span>→</span></button>
+      <div class="form-foot"><span>New around here? <a href="newuser.jsp">Create an account</a></span><a href="forget.jsp">Forgot password?</a></div>
+      <div class="admin-link"><a href="adminLogin.html">Administrator sign in</a></div>
+    </form></section>
+  </main>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">k</span> kindred</a><span>Made for the moments that bring us closer.</span><span>© Kindred community</span></footer>
+</body></html>
