@@ -1,19 +1,72 @@
-# Kindred community app
+# Kindred
 
-Kindred is a small Java/JSP social network prototype. It includes registration and login pages, profiles, friend requests, photo sharing, status updates, and an administrator area. The original project is a NetBeans Ant web application targeting an older Servlet/JSP stack.
+A small social network for friends and family that reads each message before it is posted, and steps in when it would hurt someone.
 
-## Run locally
+It began as a college project in Java, JSP and MySQL. This is a complete rewrite: same idea, new code. See [docs/HISTORY.md](docs/HISTORY.md) for what changed and why.
 
-You need a JDK compatible with the project, Apache Ant, a compatible Tomcat installation, and MySQL. The original schema is in `db/New Project 20170430 1049.sql` (the filename contains spaces). Create the `socialnetwork1` database and configure a local database account before deploying. In NetBeans, open this directory as an existing web project and set the Tomcat server. From a shell, `ant` builds the WAR when the required application server libraries are configured in NetBeans project properties.
+## What it does
 
-The landing page is `web/index.html`; its responsive visual system is in `web/modern.css`. Sign-up and sign-in still use the existing JSP endpoints. Legacy pages are retained while the interface and underlying application are migrated incrementally.
+**For everyone**
 
-## Configuration and security
+- Posts and photos shared with everyone, friends, family or nobody, plus comments, likes, shares and @mentions
+- Friend requests, private Friends and Family circles, walls, profiles, blocking and activity
+- A hint while you type if a message could hurt, and the exact words and reasons if one is stopped
+- One appeal to a person for every automatic decision
 
-This is a prototype, not a production-ready service. The legacy code has hard-coded database credentials and localhost assumptions, direct SQL string construction, old dependencies, and incomplete password/session protections. Do not expose it to the public internet with real user data. Use a least-privilege database account and isolated test data. The word-matching logic also depends on legacy local dictionary paths and should be replaced before relying on moderation decisions.
+**For the person on the receiving end**
 
-## Project notes
+- Clear abuse never arrives, and they are not told about it
+- Borderline messages on their wall stay folded until they choose to read, accept, decline or report them
+- Possible threats go to moderators, not to them
 
-- [`docs/PRODUCT_AND_MIGRATION.md`](docs/PRODUCT_AND_MIGRATION.md) describes the existing capabilities, modernization priorities, and known limitations.
-- The homepage is a progressive static page and remains usable without JavaScript.
-- Account, post, friend, upload, and moderation flows still depend on the legacy JSP and database implementation.
+**For moderators and administrators**
+
+- A queue that puts threats and self-harm first, with reports and appeals in context
+- An overview, a word list, adjustable sensitivity, roles, suspension and a log of every decision
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22 or newer. There is no database to install.
+
+```bash
+npm install
+npm run setup     # creates the database, downloads the language model (110 MB), adds demo people
+npm run dev       # http://localhost:3000
+```
+
+Sign in as `maya`, `arun`, `lena`, `tomas`, `moderator` or `admin_demo`. The password for all of them is `kindred-demo`.
+
+Everything lives in `.data/`. Delete `.data/kindred.db*` and run `npm run db:seed` to start over.
+
+## Put it online
+
+```bash
+cp .env.example .env       # set ADMIN_EMAIL, ADMIN_PASSWORD, APP_URL and SMTP_URL
+docker compose up --build
+```
+
+The first administrator is created from those settings. Demo accounts are never added in production. Read [docs/OPERATIONS.md](docs/OPERATIONS.md) before inviting real people.
+
+## Commands
+
+| Command                          | What it does                                      |
+| -------------------------------- | ------------------------------------------------- |
+| `npm run dev`                    | Development server                                |
+| `npm run build`, `npm start`     | Production build and server                       |
+| `npm run lint`, `npm run format` | Check or fix style with Biome                     |
+| `npm run typecheck`              | TypeScript                                        |
+| `npm test`                       | Unit and service tests                            |
+| `npm run test:e2e`               | Browser tests; needs a build and Google Chrome    |
+| `npm run db:generate`            | Create a migration after editing the schema       |
+| `npm run model:evaluate`         | Measure detection on messages it was not tuned on |
+
+## Built with
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM on SQLite (or hosted libSQL), ONNX Runtime, Vitest and Playwright.
+
+## More
+
+- [Architecture](docs/ARCHITECTURE.md): how the code is organised and the rules it keeps
+- [Moderation](docs/MODERATION.md): how messages are read, how well it works, and where it fails
+- [Operations](docs/OPERATIONS.md): settings, backups, security and what to check before launch
+- [History](docs/HISTORY.md): the original project and how it maps to this one

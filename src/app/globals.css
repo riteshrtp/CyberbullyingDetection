@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#edf2f0, #0e1513);
+  --surface: light-dark(#ffffff, #16201d);
+  --sunken: light-dark(#f5f8f7, #111a17);
+  --ink: light-dark(#12211d, #e6eeeb);
+  --muted: light-dark(#53645e, #9cada6);
+  --line: light-dark(#d5dfdb, #2a3833);
+  --control: light-dark(#81918b, #62756d);
+  --primary: light-dark(#0a6650, #63d3b1);
+  --primary-strong: light-dark(#084f3e, #8ae2c8);
+  --on-primary: light-dark(#ffffff, #07211a);
+  --primary-soft: light-dark(#dcefe8, #17372e);
+  --sun: #ffc53d;
+  --warn: light-dark(#7d5000, #ffcf66);
+  --warn-soft: light-dark(#fff0c9, #362b10);
+  --danger: light-dark(#b0241c, #ff9d92);
+  --danger-soft: light-dark(#fbe5e2, #3d1c19);
+  /* Chart series, checked for contrast and colour-blind separation in both themes. */
+  --chart-held: light-dark(#bf8300, #c08a12);
+  --chart-blocked: light-dark(#b0241c, #d9483b);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-sun: var(--sun);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-balance;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(7 20 16 / 0.55);
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+
+@utility btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-default disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply bg-primary text-on-primary hover:bg-primary-strong;
+}
+@utility btn-quiet {
+  @apply border border-line bg-surface text-ink hover:border-control;
+}
+@utility btn-danger {
+  @apply border border-danger/40 text-danger hover:bg-danger-soft;
+}
+
+@utility field {
+  @apply min-h-11 w-full rounded-xl border border-control bg-surface px-3.5 py-2 text-base text-ink placeholder:text-muted;
+}
+
+@utility link {
+  @apply font-medium text-primary underline decoration-primary/30 underline-offset-3 hover:decoration-primary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

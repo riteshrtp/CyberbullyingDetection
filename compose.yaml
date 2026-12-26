@@ -1,0 +1,16 @@
+services:
+  kindred:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-Kindred <no-reply@example.com>}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+    volumes: ["kindred-data:/data"]
+    restart: unless-stopped
+
+volumes:
+  kindred-data:
