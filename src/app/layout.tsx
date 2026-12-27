@@ -17,7 +17,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    // Browser extensions add attributes to this tag before React loads. This covers only the tag itself.
+    <html lang="en" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
